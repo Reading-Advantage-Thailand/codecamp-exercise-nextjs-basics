@@ -1,8 +1,14 @@
-// TODO: Import notFound from next/navigation
+import { notFound } from "next/navigation";
 
-// TODO: Define the same projects array (or import from a shared data file)
+const projects = [
+  { slug: "portfolio", title: "Portfolio Website", description: "A responsive personal portfolio built with HTML and CSS.", tech: ["HTML", "CSS", "JavaScript"] },
+  { slug: "task-manager", title: "Task Manager", description: "A React task management app with localStorage persistence.", tech: ["React", "TypeScript", "Next.js"] },
+  { slug: "data-dashboard", title: "Data Dashboard", description: "An API-driven dashboard fetching data from public REST APIs.", tech: ["Next.js", "TypeScript", "Fetch API"] },
+];
 
-// TODO: Implement generateStaticParams() to pre-render all project pages
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
 
 export default async function ProjectDetailPage({
   params,
@@ -10,15 +16,20 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
 
-  // TODO: Find the project by slug
-  // TODO: If not found, call notFound()
-  // TODO: Display: title, description, and any other project details
+  if (!project) notFound();
 
   return (
     <div>
-      <h1>Project: {slug}</h1>
-      <p>TODO: Find and display the project details for slug "{slug}".</p>
+      <h1>{project.title}</h1>
+      <p style={{ marginBottom: "1rem" }}>{project.description}</p>
+      <h3>Technologies</h3>
+      <ul>
+        {project.tech.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
     </div>
   );
 }
