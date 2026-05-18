@@ -14,7 +14,7 @@
 ### Build a Multi-Page Portfolio
 
 1. **Fork** this repository and **clone** your fork
-2. Run `npm install` and `npm run dev`
+2. Run `pnpm install` and `pnpm dev`
 3. Create the pages and layouts described below
 
 #### Step 1: Root Layout (`src/app/layout.tsx`)
@@ -58,7 +58,7 @@
 - [ ] `notFound()` called for invalid project slugs
 - [ ] Contact page uses "use client" and manages form state
 - [ ] Each page exports appropriate `metadata`
-- [ ] `npm run build` completes without errors
+- [ ] `pnpm build` completes without errors
 
 ## File Structure
 
@@ -87,7 +87,7 @@ codecamp-exercise-nextjs-basics/
 ## Commands
 
 ```bash
-npm install     # Install dependencies
-npm run dev     # Start dev server at http://localhost:3000
-npm run build   # Build for production
+pnpm install     # Install dependencies
+pnpm dev     # Start dev server at http://localhost:3000
+pnpm build   # Build for production
 ```
