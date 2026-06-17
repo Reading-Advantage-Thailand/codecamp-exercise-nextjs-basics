@@ -3,13 +3,11 @@
 import { useState, FormEvent } from "react";
 
 export default function ContactPage() {
-  // Manage form state with useState
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Handle form submission
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
@@ -24,7 +22,7 @@ export default function ContactPage() {
     <div style={{ maxWidth: "500px" }}>
       <h1 style={{ marginBottom: "1.5rem" }}>Contact</h1>
       
-      {/* Success message after submission */}
+      {/* Success Notification */}
       {isSubmitted ? (
         <div style={{ padding: "1.5rem", backgroundColor: "#d1fae5", color: "#065f46", borderRadius: "0.5rem", border: "1px solid #10b981" }}>
           <h2 style={{ margin: "0 0 0.5rem 0", fontSize: "1.25rem" }}>Success!</h2>
@@ -37,7 +35,7 @@ export default function ContactPage() {
           </button>
         </div>
       ) : (
-        /* Contact form */
+        /* Contact Form */
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
             <label htmlFor="name" style={{ fontWeight: "600", color: "#374151" }}>Name</label>

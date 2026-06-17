@@ -1,13 +1,9 @@
-import React from "react";
-
-// Export metadata for this page
 export const metadata = {
   title: "About Me | My Portfolio",
-  description: "Learn more about my background and skills.",
+  description: "Learn more about Plkrrl's professional background and skills.",
 };
 
 export default function AboutPage() {
-  // Skills list data
   const skills = [
     "Next.js (App Router)", 
     "React", 
@@ -22,7 +18,7 @@ export default function AboutPage() {
     <div>
       <h1 style={{ marginBottom: "1.5rem" }}>About Me</h1>
       
-      {/* Background information */}
+      {/* Personal Bio */}
       <div style={{ lineHeight: "1.6", color: "#374151", marginBottom: "2.5rem" }}>
         <p>
           I am a dedicated software developer on a journey to master modern web development. 
@@ -31,7 +27,7 @@ export default function AboutPage() {
         </p>
       </div>
 
-      {/* Skills list rendering */}
+      {/* Skills Showcase */}
       <h2 style={{ marginBottom: "1rem" }}>My Skills</h2>
       <ul style={{ display: "flex", flexWrap: "wrap", gap: "1rem", listStyle: "none", padding: 0 }}>
         {skills.map((skill) => (

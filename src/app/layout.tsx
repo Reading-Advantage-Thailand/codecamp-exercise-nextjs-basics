@@ -1,5 +1,4 @@
 import Link from "next/link";
-import React from "react";
 
 export const metadata = {
   title: "My Portfolio",
@@ -15,6 +14,7 @@ export default function RootLayout({
     <html lang="en">
       <body style={{ fontFamily: "system-ui, sans-serif", margin: 0, display: "flex", flexDirection: "column", minHeight: "100vh" }}>
         
+        {/* Navigation Bar */}
         <nav style={{ 
           padding: "1rem 2rem", 
           backgroundColor: "#1f2937", 
@@ -30,10 +30,12 @@ export default function RootLayout({
           <Link href="/contact" style={{ color: "#d1d5db", textDecoration: "none", fontWeight: "600" }}>Contact</Link>
         </nav>
         
+        {/* Page Content */}
         <main style={{ padding: "2rem", maxWidth: "960px", margin: "0 auto", flex: 1, width: "100%", boxSizing: "border-box" }}>
           {children}
         </main>
         
+        {/* Footer */}
         <footer style={{ padding: "1.5rem", backgroundColor: "#f3f4f6", textAlign: "center", borderTop: "1px solid #e5e7eb" }}>
           <p style={{ margin: 0, color: "#4b5563" }}>© {new Date().getFullYear()} Plkrrl. All rights reserved.</p>
         </footer>
